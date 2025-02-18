@@ -3,8 +3,8 @@
 ## Group T0xG0y
 | Name             | Number    | E-Mail             |
 | ---------------- | --------- | ------------------ |
-| John Doe         | 201901010 | ...                |
-| Jane Doe         | 201901011 | ...                |
+| André Santos         | 202207724 | ...                |
+| Rodrigo Resende         | 202108750 | ...                |
 
 ----
 
