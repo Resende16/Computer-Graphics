@@ -4,7 +4,7 @@
 | Name             | Number    | E-Mail             |
 | ---------------- | --------- | ------------------ |
 | André Santos         | 202207724 | up202207724@fe.up.pt                |
-| Rodrigo Resende         | 202108750 | 2p202108750@fe.up.pt               |
+| Rodrigo Resende         | 202108750 | up202108750@fe.up.pt               |
 
 ----
 
