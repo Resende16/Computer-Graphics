@@ -1,6 +1,6 @@
 # CG 2024/2025
 
-## Group T0xG0y
+## Group T08G07
 | Name             | Number    | E-Mail             |
 | ---------------- | --------- | ------------------ |
 | André Santos         | 202207724 | up202207724@fe.up.pt                |
