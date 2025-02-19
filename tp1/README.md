@@ -1,12 +1,14 @@
 # CG 2024/2025
 
-## Group T0xG0y
+## Group T08G07
 
 ## TP 1 Notes
 
-(add your main observations/remarks about your experiments here, in a bulleted list, and remove this line. Some examples below)
+- No exercício 1, seguindo o exemplo do código da classe `MyDiamond` e fazendo alterações na classe `MyScene` e `MyInterface`, conseguimos criar mais duas figuras geométricas no plano XY: `MyTriangle` usando apenas um triângulo e `MyParallelogram` usando 2 triângulos para a face frontal e mais 2 para parte de trás com o objetivo de se tornar "double-sided". Ambas as figuras foram criadas através da manipulação dos vértices e índices; 
+- No exercício 2, seguindo a mesma lógica, criamos as figuras com as classes `MyTriangleSmall` e `MyTriangleBig`:
 
-- In exercise 1 we observed X
-- In exercise 2 we had difficulties in Y
+![MyTriangleSmall](screenshots/cg-t08g07-tp1-1a.png)
+<p align="center">Figure 1: MyTriangleSmall</p>
 
-![Screenshot 1](screenshots/cg-t0xgxx-tp1-n.png)
+![MyTriangleBig](screenshots/cg-t08g07-tp1-1b.png)
+<p align="center">Figure 2: MyTriangleBig</p>

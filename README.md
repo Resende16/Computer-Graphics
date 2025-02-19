@@ -3,8 +3,8 @@
 ## Group T0xG0y
 | Name             | Number    | E-Mail             |
 | ---------------- | --------- | ------------------ |
-| André Santos         | 202207724 | ...                |
-| Rodrigo Resende         | 202108750 | ...                |
+| André Santos         | 202207724 | up202207724@fe.up.pt                |
+| Rodrigo Resende         | 202108750 | 2p202108750@fe.up.pt               |
 
 ----
 
