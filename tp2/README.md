@@ -8,3 +8,10 @@
 
 ![MyTangram](screenshots/cg-t08g07-tp2-1.png)
 <p align="center">Figure 1: Tangram</p>
+
+
+- No exercicio 3, criamos um objeto MyUnitCube, que foi inicialmente criado na origem e sujeito a algumas translações. De seguida, foi posicionado por trás da figura Tangram, servindo como uma base. Como último requisito, ficou com o vértice superior esquerdo na origem (0,0,0). Foi também adicionado um botão de display, para escolher a visibilidade ou não do cubo, tal como foi feito com o Tangram.
+
+![MyUnitCube](screenshots/cg-t08g07-tp2-2.png)
+<p align="center">Figure 2: MyUnitCube</p>
+

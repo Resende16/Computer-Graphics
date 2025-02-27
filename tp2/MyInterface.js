@@ -19,6 +19,7 @@ export class MyInterface extends CGFinterface {
 
         //Checkbox element in GUI
         this.gui.add(this.scene, 'displayTangram').name('Tangram')
+        this.gui.add(this.scene, 'displayUnitCube').name('UnitCube')
 
         //Slider element in GUI
         this.gui.add(this.scene, 'scaleFactor', 0.1, 5).name('Scale Factor');
@@ -26,3 +27,4 @@ export class MyInterface extends CGFinterface {
         return true;
     }
 }
+
