@@ -15,3 +15,7 @@
 ![MyUnitCube](screenshots/cg-t08g07-tp2-2.png)
 <p align="center">Figure 2: MyUnitCube</p>
 
+- No exercicio 4, criamos uma classe MyQuad a partir da qual criamos também um objeto MyUnitCubeQuad. Este objeto é semelhante ao MyUnitCube do exercicio 3, porém construido de maneira diferente. No MyUnitCubeQuad, ao contrário do MyUnitCube, desenhamos face a face, com a ajuda da classe MyQuad. Também foi adicionado um botão de display, para escolher a visibilidade ou não do cubo, sendo possivel ver também a diferença entre os dois cubos.
+
+![MyUnitCubeQuad](screenshots/cg-t08g07-tp2-3.png)
+<p align="center">Figure 2: MyUnitCubeQuad</p>
