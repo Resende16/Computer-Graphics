@@ -16,3 +16,8 @@ No exercício 2, efetuamos a construção de um prisma com a classe MyPrism com 
 
 ![MyTangram](screenshots/cg-t08g07-tp3-3.png)
 <p align="center">Figure 3: Prism</p>
+
+No exercício 3, criamos a classe MyCylinder, tendo atenção com a simplificação dos vértices e de normais de modo a eliminar duplicados. Para além disso, as normais foram colocadas perpendiculares a cada aresta. Conseguimos observar que realmente as arestas foram suavizadas dando um aspeto curvo à superfície, obtendo assim o cilindro.
+
+![MyTangram](screenshots/cg-t08g07-tp3-4.png)
+<p align="center">Figure 4: Cylinder</p>
