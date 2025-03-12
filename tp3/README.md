@@ -12,3 +12,7 @@ Na parte 1, fomos desafiados a utilizar os objetos MyTangram e MyUnitCube da úl
 ![MyTangram](screenshots/cg-t08g07-tp3-2.PNG)
 <p align="center">Figure 2: Tangram</p>
 
+No exercício 2, efetuamos a construção de um prisma com a classe MyPrism com número variável de slices e stacks (8 e 20 respetivamente, como pedido). Tivemos algumas dificuldades, nomeadamente na normalização das normais e na mudança que tivemos que fazer entre smooth e flat shading. Podemos observar que a iluminação obtida foi semelhante à do Constant Shading, dado que todos os vértices pertencentes a uma mesma face possuem normais idênticas.
+
+![MyTangram](screenshots/cg-t08g07-tp3-3.png)
+<p align="center">Figure 3: Prism</p>
