@@ -31,12 +31,24 @@ export class MyParallelogram extends CGFobject {
             3, 2, 1,
         ];
 
-        this.texCoords = [
+		this.texCoords = [
 			1, 1,
+			0.5, 1,
+			0.25, 0.75,
 			0.75, 0.75,
-			0.75, 1,
-			0.5, 0.75
-		];
+			1, 1,
+			0.5, 1,
+			0.25, 0.75,
+			0.75, 0.75,
+		]
+
+        // Normais apontando para +X (em direção ao plano OYZ)
+        this.normals = [
+            0, 0, -1,    // normal do vértice 0 apontando para +X
+            0, 0, -1,    // normal do vértice 1 apontando para +X
+            0, 0, -1,    // normal do vértice 2 apontando para +X
+            0, 0, -1,     // normal do vértice 3 apontando para +X
+        ];
 
         //The defined indices (and corresponding vertices)
         //will be read in groups of three to draw triangles

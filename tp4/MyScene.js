@@ -1,6 +1,6 @@
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFtexture } from "../lib/CGF.js";
 import { MyQuad } from "./MyQuad.js";
-import { MyTangram } from "../tp3/MyTangram.js";
+import { MyTangram } from "./MyTangram.js";
 
 /**
  * MyScene
