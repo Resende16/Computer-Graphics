@@ -1,6 +1,7 @@
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFtexture } from "../lib/CGF.js";
 import { MyQuad } from "./MyQuad.js";
 import { MyTangram } from "./MyTangram.js";
+import { MyUnitCubeQuad } from "./MyUnitCubeQuad.js";
 
 /**
  * MyScene
@@ -29,6 +30,7 @@ export class MyScene extends CGFscene {
         this.axis = new CGFaxis(this);
         this.quad = new MyQuad(this);
         this.tangram = new MyTangram(this);
+        this.unitCubeQuad = new MyUnitCubeQuad(this);
         
 
         //------ Applied Material
@@ -52,6 +54,8 @@ export class MyScene extends CGFscene {
         this.displayAxis = true;
         this.displayTangram = true;
         this.displayQuad = true;
+        this.displayCube = true;
+        this.useNearestFiltering = false;
         this.scaleFactor = 5;
         this.selectedTexture = -1;        
         this.wrapS = 0;
@@ -100,6 +104,12 @@ export class MyScene extends CGFscene {
         this.quad.updateTexCoords(this.texCoords);
     }
 
+    // Método para alternar o filtro de magnificação
+    updateMagFilter() {
+        // Atualizar o filtro no cubo
+        this.unitCubeQuad.setMagnificationFilter(this.useNearestFiltering);
+    }
+
     display() {
   
         // ---- BEGIN Background, camera and axis setup
@@ -122,19 +132,20 @@ export class MyScene extends CGFscene {
 
         // ---- BEGIN Primitive drawing section
 
-        // Default texture filtering in WebCGF is LINEAR. 
-        // Uncomment next line for NEAREST when magnifying, or 
-        // add a checkbox in the GUI to alternate in real time
-        
-        // this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.NEAREST);
-
         if (this.displayQuad) {
             this.quadMaterial.apply();
             this.quad.display();
         }
         if (this.displayTangram) {
             this.tangram.display();
-            this.tangramTexture.apply();
+        }
+        
+        // Adicionar renderização do cubo
+        if (this.displayCube) {
+            this.pushMatrix();
+            this.scale(0.8, 0.8, 0.8);
+            this.unitCubeQuad.display();
+            this.popMatrix();
         }
         // ---- END Primitive drawing section
     }

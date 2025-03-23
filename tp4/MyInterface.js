@@ -23,6 +23,9 @@ export class MyInterface extends CGFinterface {
         this.gui.add(this.scene, 'displayAxis').name('Display Axis');
         this.gui.add(this.scene, 'displayTangram').name('Display Tangram');
         this.gui.add(this.scene, 'displayQuad').name('Display Quad');
+        this.gui.add(this.scene, 'displayCube').name('Display Cube');
+        
+        // Remova a checkbox para o filtro anisotrópico
 
         //Dropdown for textures
         this.gui.add(this.scene, 'selectedTexture', this.scene.textureIds).name('Selected Texture').onChange(this.scene.updateAppliedTexture.bind(this.scene));
@@ -43,6 +46,13 @@ export class MyInterface extends CGFinterface {
         var f3 = this.gui.addFolder('Bottom Right Coords')
         f3.add(this.scene.texCoords, '2', -5.0, 5.0, 0.1).name('S Coord').onChange(this.scene.updateTexCoords.bind(this.scene)).step(0.001);
         f3.add(this.scene.texCoords, '3', -5.0, 5.0, 0.1).name('T Coord').onChange(this.scene.updateTexCoords.bind(this.scene)).step(0.001);
+
+        // No método init() de MyInterface.js, modifique esta linha:
+        this.gui.add(this.scene, 'useNearestFiltering').name('Nearest Filtering')
+            .onChange(this.scene.updateMagFilter.bind(this.scene));
+
+        // Depois de criar todos os controles, inicialize o filtro
+        this.scene.updateMagFilter();
 
         return true;
     }
