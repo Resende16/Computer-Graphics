@@ -76,6 +76,10 @@ export class ShaderScene extends CGFscene {
 		this.appearance.setTextureWrap('REPEAT', 'REPEAT');
 
 		this.texture2 = new CGFtexture(this, "textures/FEUP.jpg");
+		
+		// Novas texturas para o shader de água
+		this.waterTex = new CGFtexture(this, "textures/waterTex.jpg");
+		this.waterMap = new CGFtexture(this, "textures/waterMap.jpg");
 
 		// shaders initialization
 
@@ -88,7 +92,11 @@ export class ShaderScene extends CGFscene {
 			new CGFshader(this.gl, "shaders/texture3.vert", "shaders/texture3.frag"),
 			new CGFshader(this.gl, "shaders/texture3anim.vert", "shaders/texture3anim.frag"),
 			new CGFshader(this.gl, "shaders/texture1.vert", "shaders/sepia.frag"),
-			new CGFshader(this.gl, "shaders/texture1.vert", "shaders/convolution.frag")
+			new CGFshader(this.gl, "shaders/texture1.vert", "shaders/convolution.frag"),
+			new CGFshader(this.gl, "shaders/yellow_blue.vert", "shaders/yellow_blue.frag"),
+			new CGFshader(this.gl, "shaders/xTranslation.vert", "shaders/xTranslation.frag"),
+			new CGFshader(this.gl, "shaders/texture1.vert", "shaders/grayscale.frag"),
+			new CGFshader(this.gl, "shaders/water.vert", "shaders/water.frag")
 		];
 
 		// additional texture will have to be bound to texture unit 1 later, when using the shader, with "this.texture2.bind(1);"
@@ -96,7 +104,10 @@ export class ShaderScene extends CGFscene {
 		this.testShaders[5].setUniformsValues({ uSampler2: 1 });
 		this.testShaders[6].setUniformsValues({ uSampler2: 1 });
 		this.testShaders[6].setUniformsValues({ timeFactor: 0 });
-
+		this.testShaders[10].setUniformsValues({ uSampler2: 1 });
+		this.testShaders[10].setUniformsValues({ timeFactor: 0 });
+		this.testShaders[12].setUniformsValues({ uSampler2: 1 }); // Configuração para o shader de água
+		this.testShaders[12].setUniformsValues({ timeFactor: 0 }); // Inicialização do timeFactor para o shader de água
 
 		// Shaders interface variables
 
@@ -109,7 +120,11 @@ export class ShaderScene extends CGFscene {
 			'Multiple textures in VS and FS': 5,
 			'Animation example': 6,
 			'Sepia': 7,
-			'Convolution': 8
+			'Convolution': 8,
+			'Yellow Blue': 9,
+			'X-Axis Translation': 10,
+			'Grayscale': 11,
+			'Water': 12
 		};
 
 		// shader code panels references
@@ -195,6 +210,14 @@ export class ShaderScene extends CGFscene {
 			// Doing the modulus (%) by 100 makes the timeFactor loop between 0 and 99
 			// ( so the loop period of timeFactor is 100 times 100 ms = 10s ; the actual animation loop depends on how timeFactor is used in the shader )
 			this.testShaders[6].setUniformsValues({ timeFactor: t / 100 % 100 });
+		
+		// Atualizando o timeFactor para o shader de translação no eixo X
+		if (this.selectedExampleShader == 10)
+			this.testShaders[10].setUniformsValues({ timeFactor: t / 100 % 100 });
+		
+		// Atualizando o timeFactor para o shader de água
+		if (this.selectedExampleShader == 12)
+			this.testShaders[12].setUniformsValues({ timeFactor: t / 100 % 100 });
 	}
 
 	// main display function
@@ -224,8 +247,15 @@ export class ShaderScene extends CGFscene {
 		this.setActiveShader(this.testShaders[this.selectedExampleShader]);
 		this.pushMatrix();
 
-		// bind additional texture to texture unit 1
-		this.texture2.bind(1);
+		// Vincula a textura apropriada com base no shader selecionado
+		if (this.selectedExampleShader == 12) { // Para o shader de água
+			this.waterTex.bind(0);
+			this.waterMap.bind(1);
+		} else {
+			// Para os outros shaders, bind das texturas padrão
+			this.texture.bind(0);
+			this.texture2.bind(1);
+		}
 
 		if (this.selectedObject==0) {
 			// teapot (scaled and rotated to conform to our axis)
