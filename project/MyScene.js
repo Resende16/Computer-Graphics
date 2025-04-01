@@ -1,5 +1,6 @@
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFtexture } from "../lib/CGF.js";
 import { MyPlane } from "./MyPlane.js";
+import { MySphere } from "./MySphere.js";
 
 /**
  * MyScene
@@ -26,20 +27,35 @@ export class MyScene extends CGFscene {
     this.enableTextures(true);
 
     this.setUpdatePeriod(50);
+    
+    // Display control
+    this.displayPlane = true;
+    this.displayAxis = true;
 
     //Initialize scene objects
     this.axis = new CGFaxis(this, 20, 1);
     this.plane = new MyPlane(this, 64);
+    this.testSphere = new MySphere(this, 32, 16);
 
     // Create appearance for the plane with grass texture
     this.grassAppearance = new CGFappearance(this);
-    this.grassAppearance.setAmbient(0.8, 0.8, 0.8, 1.0); // Adjust ambient for better visibility
-    this.grassAppearance.setDiffuse(0.9, 0.9, 0.9, 1.0); // Adjust diffuse
-    this.grassAppearance.setSpecular(0.1, 0.1, 0.1, 1.0); // Low specular for grass
+    this.grassAppearance.setAmbient(0.8, 0.8, 0.8, 1.0); 
+    this.grassAppearance.setDiffuse(0.9, 0.9, 0.9, 1.0); 
+    this.grassAppearance.setSpecular(0.1, 0.1, 0.1, 1.0); 
     this.grassAppearance.setShininess(10.0);
     this.grassTexture = new CGFtexture(this, "images/grass.png");
     this.grassAppearance.setTexture(this.grassTexture);
-    this.grassAppearance.setTextureWrap('REPEAT', 'REPEAT'); // Ensure texture repeats
+    this.grassAppearance.setTextureWrap('REPEAT', 'REPEAT'); 
+
+    // Create appearance for the Earth sphere
+    this.earthAppearance = new CGFappearance(this);
+    this.earthAppearance.setAmbient(0.6, 0.6, 0.6, 1.0);
+    this.earthAppearance.setDiffuse(0.8, 0.8, 0.8, 1.0);
+    this.earthAppearance.setSpecular(0.2, 0.2, 0.2, 1.0);
+    this.earthAppearance.setShininess(10.0);
+    this.earthTexture = new CGFtexture(this, "images/earth.png");
+    this.earthAppearance.setTexture(this.earthTexture);
+    this.earthAppearance.setTextureWrap('REPEAT', 'REPEAT');
   }
   initLights() {
     this.lights[0].setPosition(200, 200, 200, 1);
@@ -96,17 +112,30 @@ export class MyScene extends CGFscene {
     this.applyViewMatrix();
 
     // Draw axis
-    this.axis.display();
+    if (this.displayAxis)
+        this.axis.display();
 
     this.setDefaultAppearance();
 
-    // Apply grass appearance before drawing the plane
-    this.grassAppearance.apply();
+    // Draw plane if enabled
+    if (this.displayPlane) {
+        this.grassAppearance.apply();
 
-    this.pushMatrix(); // Push matrix before transforming the plane
-    this.scale(400, 1, 400);
-    this.rotate(-Math.PI / 2, 1, 0, 0);
-    this.plane.display();
-    this.popMatrix(); // Pop matrix after drawing the plane
+        this.pushMatrix(); // Push matrix before transforming the plane
+        this.scale(400, 1, 400);
+        this.rotate(-Math.PI / 2, 1, 0, 0);
+        this.plane.display();
+        this.popMatrix(); // Pop matrix after drawing the plane
+    }
+
+    // Draw Earth Sphere at origin
+    this.pushMatrix();
+
+    this.rotate((140 * Math.PI / 180), 0, 1, 0); // Rotation of 140 degrees to the right around the Y axis to match photo
+
+    this.scale(10, 10, 10); 
+    this.earthAppearance.apply(); 
+    this.testSphere.display();
+    this.popMatrix();
   }
 }
