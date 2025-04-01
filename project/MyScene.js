@@ -1,4 +1,4 @@
-import { CGFscene, CGFcamera, CGFaxis } from "../lib/CGF.js";
+import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFtexture } from "../lib/CGF.js";
 import { MyPlane } from "./MyPlane.js";
 
 /**
@@ -30,6 +30,16 @@ export class MyScene extends CGFscene {
     //Initialize scene objects
     this.axis = new CGFaxis(this, 20, 1);
     this.plane = new MyPlane(this, 64);
+
+    // Create appearance for the plane with grass texture
+    this.grassAppearance = new CGFappearance(this);
+    this.grassAppearance.setAmbient(0.8, 0.8, 0.8, 1.0); // Adjust ambient for better visibility
+    this.grassAppearance.setDiffuse(0.9, 0.9, 0.9, 1.0); // Adjust diffuse
+    this.grassAppearance.setSpecular(0.1, 0.1, 0.1, 1.0); // Low specular for grass
+    this.grassAppearance.setShininess(10.0);
+    this.grassTexture = new CGFtexture(this, "images/grass.png");
+    this.grassAppearance.setTexture(this.grassTexture);
+    this.grassAppearance.setTextureWrap('REPEAT', 'REPEAT'); // Ensure texture repeats
   }
   initLights() {
     this.lights[0].setPosition(200, 200, 200, 1);
@@ -90,8 +100,13 @@ export class MyScene extends CGFscene {
 
     this.setDefaultAppearance();
 
+    // Apply grass appearance before drawing the plane
+    this.grassAppearance.apply();
+
+    this.pushMatrix(); // Push matrix before transforming the plane
     this.scale(400, 1, 400);
     this.rotate(-Math.PI / 2, 1, 0, 0);
     this.plane.display();
+    this.popMatrix(); // Pop matrix after drawing the plane
   }
 }
