@@ -1,6 +1,7 @@
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFtexture } from "../lib/CGF.js";
 import { MyPlane } from "./MyPlane.js";
 import { MySphere } from "./MySphere.js";
+import { MyPanorama } from "./MyPanorama.js";
 
 /**
  * MyScene
@@ -38,6 +39,10 @@ export class MyScene extends CGFscene {
     // Instantiate the test sphere 
     this.testSphere = new MySphere(this, 32, 16); // 32 slices, 16 stacks
 
+    // Load Panorama Texture
+    this.panoramaTexture = new CGFtexture(this, "images/panorama.png"); 
+    this.panorama = new MyPanorama(this, this.panoramaTexture);
+
     // Create appearance for the plane with grass texture
     this.grassAppearance = new CGFappearance(this);
     this.grassAppearance.setAmbient(0.8, 0.8, 0.8, 1.0); 
@@ -66,7 +71,7 @@ export class MyScene extends CGFscene {
   }
   initCameras() {
     this.camera = new CGFcamera(
-      0.4,
+      1.0, //Field of view
       0.1,
       1000,
       vec3.fromValues(200, 200, 200),
@@ -76,15 +81,29 @@ export class MyScene extends CGFscene {
   checkKeys() {
     var text = "Keys pressed: ";
     var keysPressed = false;
+    const speed = 5.0;
+
+    // Calculate camera direction vector
+    var direction = vec3.create();
+    vec3.sub(direction, this.camera.target, this.camera.position);
+    vec3.normalize(direction, direction);
 
     // Check for key codes e.g. in https://keycode.info/
     if (this.gui.isKeyPressed("KeyW")) {
       text += " W ";
+      var moveVectorW = vec3.create();
+      vec3.scale(moveVectorW, direction, speed); 
+      vec3.add(this.camera.position, this.camera.position, moveVectorW); 
+      vec3.add(this.camera.target, this.camera.target, moveVectorW);       
       keysPressed = true;
     }
 
     if (this.gui.isKeyPressed("KeyS")) {
       text += " S ";
+      var moveVectorS = vec3.create();
+      vec3.scale(moveVectorS, direction, -speed); 
+      vec3.add(this.camera.position, this.camera.position, moveVectorS); 
+      vec3.add(this.camera.target, this.camera.target, moveVectorS);    
       keysPressed = true;
     }
     if (keysPressed)
@@ -112,21 +131,24 @@ export class MyScene extends CGFscene {
     // Apply transformations corresponding to the camera position relative to the origin
     this.applyViewMatrix();
 
+    // Draw Panorama
+    this.panorama.display();
+
     // Draw axis
     if (this.displayAxis)
         this.axis.display();
 
     this.setDefaultAppearance();
 
-    // Draw plane if enabled
+    // Draw plane
     if (this.displayPlane) {
         this.grassAppearance.apply();
 
-        this.pushMatrix(); // Push matrix before transforming the plane
+        this.pushMatrix(); 
         this.scale(400, 1, 400);
         this.rotate(-Math.PI / 2, 1, 0, 0);
         this.plane.display();
-        this.popMatrix(); // Pop matrix after drawing the plane
+        this.popMatrix();
     }
 
     // Draw Earth Sphere at origin 
