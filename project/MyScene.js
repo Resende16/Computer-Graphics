@@ -35,7 +35,8 @@ export class MyScene extends CGFscene {
     //Initialize scene objects
     this.axis = new CGFaxis(this, 20, 1);
     this.plane = new MyPlane(this, 64);
-    this.testSphere = new MySphere(this, 32, 16);
+    // Instantiate the test sphere 
+    this.testSphere = new MySphere(this, 32, 16); // 32 slices, 16 stacks
 
     // Create appearance for the plane with grass texture
     this.grassAppearance = new CGFappearance(this);
@@ -47,7 +48,7 @@ export class MyScene extends CGFscene {
     this.grassAppearance.setTexture(this.grassTexture);
     this.grassAppearance.setTextureWrap('REPEAT', 'REPEAT'); 
 
-    // Create appearance for the Earth sphere
+    // Create appearance for the Earth sphere 
     this.earthAppearance = new CGFappearance(this);
     this.earthAppearance.setAmbient(0.6, 0.6, 0.6, 1.0);
     this.earthAppearance.setDiffuse(0.8, 0.8, 0.8, 1.0);
@@ -128,14 +129,14 @@ export class MyScene extends CGFscene {
         this.popMatrix(); // Pop matrix after drawing the plane
     }
 
-    // Draw Earth Sphere at origin
+    // Draw Earth Sphere at origin 
     this.pushMatrix();
 
     this.rotate((140 * Math.PI / 180), 0, 1, 0); // Rotation of 140 degrees to the right around the Y axis to match photo
 
-    this.scale(10, 10, 10); 
-    this.earthAppearance.apply(); 
-    this.testSphere.display();
+    this.scale(10, 10, 10);          // Scale the sphere up
+    this.earthAppearance.apply();   // Apply the Earth texture material
+    this.testSphere.display();      // Display the test sphere object
     this.popMatrix();
   }
 }
