@@ -37,10 +37,12 @@ export class MyScene extends CGFscene {
     this.axis = new CGFaxis(this, 20, 1);
     this.plane = new MyPlane(this, 64);
     // Instantiate the test sphere 
-    this.testSphere = new MySphere(this, 32, 16); // 32 slices, 16 stacks
+    this.testSphere = new MySphere(this, 32, 16); // 32 slices, 16 stacks (standard, non-inverted)
 
-    // Load Panorama Texture
-    this.panoramaTexture = new CGFtexture(this, "images/panorama.png"); 
+
+    // Load the equirectangular texture for the panorama
+    this.panoramaTexture = new CGFtexture(this, "images/panorama.png");
+    // Create the Panorama object, passing the scene and the texture
     this.panorama = new MyPanorama(this, this.panoramaTexture);
 
     // Create appearance for the plane with grass texture
@@ -131,7 +133,7 @@ export class MyScene extends CGFscene {
     // Apply transformations corresponding to the camera position relative to the origin
     this.applyViewMatrix();
 
-    // Draw Panorama
+    // Draw Panorama first - acts as background
     this.panorama.display();
 
     // Draw axis
@@ -154,11 +156,11 @@ export class MyScene extends CGFscene {
     // Draw Earth Sphere at origin 
     this.pushMatrix();
 
-    this.rotate((140 * Math.PI / 180), 0, 1, 0); // Rotation of 140 degrees to the right around the Y axis to match photo
+    this.rotate((140 * Math.PI / 180), 0, 1, 0); // Rotate for better view of continents
 
-    this.scale(10, 10, 10);          // Scale the sphere up
+    this.scale(10, 10, 10);          // Scale the unit sphere up
     this.earthAppearance.apply();   // Apply the Earth texture material
-    this.testSphere.display();      // Display the test sphere object
+    this.testSphere.display();      // Render the sphere geometry
     this.popMatrix();
   }
 }
