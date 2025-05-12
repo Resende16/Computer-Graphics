@@ -17,6 +17,12 @@ export class MyInterface extends CGFinterface {
         // https://github.com/dataarts/dat.gui/blob/master/API.md
         this.gui = new dat.GUI();
 
+        // Add Display Controls folder
+        const displaysFolder = this.gui.addFolder('Display Controls');
+        displaysFolder.add(this.scene, 'displayPlane').name('Show Plane');
+        displaysFolder.add(this.scene, 'displayAxis').name('Show Axis');
+        displaysFolder.open();
+
         this.initKeys();
 
         return true;
