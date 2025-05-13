@@ -44,7 +44,7 @@ export class MyPanorama extends CGFobject {
         // Apply the emissive material with the panorama texture
         this.panoramaMaterial.apply();
         // Scale the unit sphere to the desired large radius (e.g., 200)
-        this.scene.scale(200, 200, 200);
+        this.scene.scale(700, 700, 700);
 
         // Disable Culling for the Panorama sphere so that the inside is visible
         this.scene.gl.disable(this.scene.gl.CULL_FACE);

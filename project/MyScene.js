@@ -2,6 +2,8 @@ import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFtexture } from "../lib/
 import { MyPlane } from "./MyPlane.js";
 import { MySphere } from "./MySphere.js";
 import { MyPanorama } from "./MyPanorama.js";
+import { MyBuilding } from "./MyBuilding.js";
+import { MyTree } from "./MyTree.js"; 
 
 /**
  * MyScene
@@ -17,7 +19,6 @@ export class MyScene extends CGFscene {
     this.initCameras();
     this.initLights();
 
-    //Background color
     this.gl.clearColor(0, 0, 0, 1.0);
 
     this.gl.clearDepth(100.0);
@@ -29,23 +30,19 @@ export class MyScene extends CGFscene {
 
     this.setUpdatePeriod(50);
     
-    // Display control
     this.displayPlane = true;
-    this.displayAxis = true;
+    this.displayAxis = false;
+    this.displayEarthSphere = false;
+    this.displayTrees = true; 
+    this.fireStation = new MyBuilding(this, 3, 2);
 
-    //Initialize scene objects
     this.axis = new CGFaxis(this, 20, 1);
     this.plane = new MyPlane(this, 64);
-    // Instantiate the test sphere 
-    this.testSphere = new MySphere(this, 32, 16); // 32 slices, 16 stacks (standard, non-inverted)
+    this.testSphere = new MySphere(this, 32, 16); 
 
-
-    // Load the equirectangular texture for the panorama
     this.panoramaTexture = new CGFtexture(this, "images/panorama.png");
-    // Create the Panorama object, passing the scene and the texture
     this.panorama = new MyPanorama(this, this.panoramaTexture);
 
-    // Create appearance for the plane with grass texture
     this.grassAppearance = new CGFappearance(this);
     this.grassAppearance.setAmbient(0.8, 0.8, 0.8, 1.0); 
     this.grassAppearance.setDiffuse(0.9, 0.9, 0.9, 1.0); 
@@ -55,7 +52,6 @@ export class MyScene extends CGFscene {
     this.grassAppearance.setTexture(this.grassTexture);
     this.grassAppearance.setTextureWrap('REPEAT', 'REPEAT'); 
 
-    // Create appearance for the Earth sphere 
     this.earthAppearance = new CGFappearance(this);
     this.earthAppearance.setAmbient(0.6, 0.6, 0.6, 1.0);
     this.earthAppearance.setDiffuse(0.8, 0.8, 0.8, 1.0);
@@ -64,7 +60,65 @@ export class MyScene extends CGFscene {
     this.earthTexture = new CGFtexture(this, "images/earth.png");
     this.earthAppearance.setTexture(this.earthTexture);
     this.earthAppearance.setTextureWrap('REPEAT', 'REPEAT');
+
+    this.initTrees();
   }
+
+  
+  initTrees() {
+    this.trees = [];
+    
+    this.trees.push(new MyTree(
+      this,                 
+      2,                  
+      8,                    
+      60,                   
+      [0.0, 255, 0.0],      
+      0,                    
+      'X'                   
+    ));
+    
+    this.trees.push(new MyTree(
+      this,
+      1.0,
+      8,
+      36,
+      [0.0, 255, 0.0],      
+      0,                    
+      'X'
+    ));
+    
+    this.trees.push(new MyTree(
+      this,
+      3.2,
+      10,
+      40,
+      [0.0, 255, 0.2],      
+      0,                   
+      'Z'
+    ));
+    
+    this.trees.push(new MyTree(
+      this,
+      2.4,
+      8,
+      32,
+      [0.2, 255, 0.0],      
+      0,                    
+      'X'
+    ));
+    
+    this.trees.push(new MyTree(
+      this,
+      2.0,
+      5,
+      20,
+      [0.0, 255, 0.0],      
+      0,                    
+      'X'
+    ));
+  }
+
   initLights() {
     this.lights[0].setPosition(200, 200, 200, 1);
     this.lights[0].setDiffuse(1.0, 1.0, 1.0, 1.0);
@@ -73,7 +127,7 @@ export class MyScene extends CGFscene {
   }
   initCameras() {
     this.camera = new CGFcamera(
-      1.0, //Field of view
+      1.0, 
       0.1,
       1000,
       vec3.fromValues(200, 200, 200),
@@ -85,12 +139,10 @@ export class MyScene extends CGFscene {
     var keysPressed = false;
     const speed = 5.0;
 
-    // Calculate camera direction vector
     var direction = vec3.create();
     vec3.sub(direction, this.camera.target, this.camera.position);
     vec3.normalize(direction, direction);
 
-    // Check for key codes e.g. in https://keycode.info/
     if (this.gui.isKeyPressed("KeyW")) {
       text += " W ";
       var moveVectorW = vec3.create();
@@ -123,26 +175,19 @@ export class MyScene extends CGFscene {
     this.setShininess(10.0);
   }
   display() {
-    // ---- BEGIN Background, camera and axis setup
-    // Clear image and depth buffer everytime we update the scene
     this.gl.viewport(0, 0, this.gl.canvas.width, this.gl.canvas.height);
     this.gl.clear(this.gl.COLOR_BUFFER_BIT | this.gl.DEPTH_BUFFER_BIT);
-    // Initialize Model-View matrix as identity (no transformation
     this.updateProjectionMatrix();
     this.loadIdentity();
-    // Apply transformations corresponding to the camera position relative to the origin
     this.applyViewMatrix();
 
-    // Draw Panorama first - acts as background
     this.panorama.display();
 
-    // Draw axis
     if (this.displayAxis)
         this.axis.display();
 
     this.setDefaultAppearance();
 
-    // Draw plane
     if (this.displayPlane) {
         this.grassAppearance.apply();
 
@@ -153,14 +198,48 @@ export class MyScene extends CGFscene {
         this.popMatrix();
     }
 
-    // Draw Earth Sphere at origin 
+    if (this.displayEarthSphere) {
+      this.pushMatrix();
+      this.rotate((140 * Math.PI / 180), 0, 1, 0); 
+      this.scale(10, 10, 10);          
+      this.earthAppearance.apply();   
+      this.testSphere.display();      
+      this.popMatrix();
+    }
+
+    
     this.pushMatrix();
-
-    this.rotate((140 * Math.PI / 180), 0, 1, 0); // Rotate for better view of continents
-
-    this.scale(10, 10, 10);          // Scale the unit sphere up
-    this.earthAppearance.apply();   // Apply the Earth texture material
-    this.testSphere.display();      // Render the sphere geometry
+    this.translate(0, 0.5, -100); 
+    this.scale(5, 5, 5);
+    this.fireStation.display();
     this.popMatrix();
+    
+
+    if (this.displayTrees) {
+      this.pushMatrix();
+      this.translate(30, 0, 30);
+      this.trees[0].display();
+      this.popMatrix();
+      
+      this.pushMatrix();
+      this.translate(45, 0, 15);
+      this.trees[1].display();
+      this.popMatrix();
+      
+      this.pushMatrix();
+      this.translate(15, 0, 40);
+      this.trees[2].display();
+      this.popMatrix();
+      
+      this.pushMatrix();
+      this.translate(20, 0, 20);
+      this.trees[3].display();
+      this.popMatrix();
+      
+      this.pushMatrix();
+      this.translate(60, 0, 40);
+      this.trees[4].display();
+      this.popMatrix();
+    }
   }
 }

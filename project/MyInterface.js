@@ -21,7 +21,34 @@ export class MyInterface extends CGFinterface {
         const displaysFolder = this.gui.addFolder('Display Controls');
         displaysFolder.add(this.scene, 'displayPlane').name('Show Plane');
         displaysFolder.add(this.scene, 'displayAxis').name('Show Axis');
+        displaysFolder.add(this.scene, 'displayTrees').name('Show Trees'); 
+        displaysFolder.add(this.scene, 'displayEarthSphere').name('Earth Sphere');
         displaysFolder.open();
+
+        const treeFolder = this.gui.addFolder('Tree Example Controls');
+        treeFolder.add(this.scene.trees[0], 'treeHeight', 10, 30).name('Tree Height').onChange(() => {
+            this.scene.trees[0].canopyHeight = this.scene.trees[0].treeHeight * 0.8;
+            this.scene.trees[0].numPyramids = this.scene.trees[0].calculatePyramidCount();
+        });
+        
+        treeFolder.addColor(this.scene.trees[0], 'leavesColor').name('Leaves Color').onChange(() => {
+            this.scene.trees[0].leavesMaterial.setAmbient(
+                this.scene.trees[0].leavesColor[0]*0.5, 
+                this.scene.trees[0].leavesColor[1]*0.5, 
+                this.scene.trees[0].leavesColor[2]*0.5, 1.0
+            );
+            this.scene.trees[0].leavesMaterial.setDiffuse(
+                this.scene.trees[0].leavesColor[0], 
+                this.scene.trees[0].leavesColor[1], 
+                this.scene.trees[0].leavesColor[2], 1.0
+            );
+        });
+        
+        treeFolder.add(this.scene.trees[0], 'rotationAngle', -0.523, 0.523, 0.01).name('Inclination (rad)');
+        
+        treeFolder.add(this.scene.trees[0], 'rotationAxis', ['X', 'Z']).name('Rotation Axis');
+        
+        treeFolder.open();
 
         this.initKeys();
 
@@ -29,28 +56,21 @@ export class MyInterface extends CGFinterface {
     }
 
     initKeys() {
-        // create reference from the scene to the GUI
         this.scene.gui = this;
 
-        // disable the processKeyboard function
         this.processKeyboard = function () { };
 
-        // create a named array to store which keys are being pressed
         this.activeKeys = {};
     }
     processKeyDown(event) {
-        // called when a key is pressed down
-        // mark it as active in the array
         this.activeKeys[event.code] = true;
     };
 
     processKeyUp(event) {
-        // called when a key is released, mark it as inactive in the array
         this.activeKeys[event.code] = false;
     };
 
     isKeyPressed(keyCode) {
-        // returns true if a key is marked as pressed, false otherwise
         return this.activeKeys[keyCode] || false;
     }
 
