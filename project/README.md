@@ -18,4 +18,26 @@ Para adicionar o panorama, primeiro parametrizámos a classe `MySphere` adiciona
 <p align="center">Figure 1: Panorama1</p>
 
 ![Panorama2](screenshots/cg-t08g07-proj-2b.png)
-<p align="center">Figure 2: Panorama2</p
+<p align="center">Figure 2: Panorama2</p>
+
+### 2. Edifício de Bombeiros
+
+#### 2.1 Classe MyWindow
+
+Nesta secção, foi criada a classe `MyWindow`, responsável pela representação de janelas através de texturas. Cada instância da `MyWindow` pode ser usada por múltiplos andares e módulos. A textura é aplicada sobre um retângulo plano, utilizando coordenadas de textura adequadas à imagem fornecida.
+
+#### 2.2 Classe MyBuilding
+
+A classe `MyBuilding` representa o edifício de bombeiros completo, composto por três módulos verticais adjacentes: dois laterais e um central mais alto. O módulo central também contém um heliporto no teto. 
+
+![MyBuilding](screenshots/cg-t08g07-proj-3a.png)
+<p align="center">Figure 3: Edificio dos Bombeiros</p>
+
+### 3. Árvores e Floresta
+
+#### 2.1 Classe MyTree
+
+A classe `MyTree` representa uma árvore com altura variável, podendo ser usada para criar florestas. A árvore é composta por um tronco e uma copa. O tronco é um cilindro com um retângulo superior para representar a base. 
+
+![MyTree](screenshots/cg-t08g07-proj-4a.png)
+<p align="center">Figure 4: Floresta</p>
