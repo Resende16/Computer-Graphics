@@ -23,7 +23,16 @@ export class MyInterface extends CGFinterface {
         displaysFolder.add(this.scene, 'displayAxis').name('Show Axis');
         displaysFolder.add(this.scene, 'displayTrees').name('Show Trees'); 
         displaysFolder.add(this.scene, 'displayEarthSphere').name('Earth Sphere');
+        displaysFolder.add(this.scene, 'displayHeli').name('Show Helicopter');
         displaysFolder.open();
+
+        const heliFolder = this.gui.addFolder('Helicopter Controls');
+        heliFolder.add(this.scene.heli, 'speedFactor', 0.1, 3).name('Speed Factor');
+        heliFolder.open();
+
+        const fireFolder = this.gui.addFolder('Fire Controls');
+        fireFolder.add(this.scene.fire, 'isActive').name('Fire Active');
+        fireFolder.open();
 
         const treeFolder = this.gui.addFolder('Tree Example Controls');
         treeFolder.add(this.scene.trees[0], 'treeHeight', 10, 30).name('Tree Height').onChange(() => {

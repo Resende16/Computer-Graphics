@@ -4,6 +4,9 @@ import { MySphere } from "./MySphere.js";
 import { MyPanorama } from "./MyPanorama.js";
 import { MyBuilding } from "./MyBuilding.js";
 import { MyTree } from "./MyTree.js"; 
+import { MyHeli } from "./MyHeli.js";
+import { MyLake } from "./MyLake.js";
+import { MyFire } from "./MyFiree.js";
 
 /**
  * MyScene
@@ -35,10 +38,24 @@ export class MyScene extends CGFscene {
     this.displayEarthSphere = false;
     this.displayTrees = true; 
     this.fireStation = new MyBuilding(this, 3, 2);
+    this.displayHeli = true;
 
     this.axis = new CGFaxis(this, 20, 1);
     this.plane = new MyPlane(this, 64);
     this.testSphere = new MySphere(this, 32, 16); 
+    this.heli = new MyHeli(this);
+    this.lake = new MyLake(this);
+    this.fire = new MyFire(this);
+    this.firePosition = [30, 0, 30];
+
+    this.heliControls = {
+        forward: false,
+        backward: false,
+        left: false,
+        right: false,
+        ascend: false,
+        descend: false
+    };
 
     this.panoramaTexture = new CGFtexture(this, "images/panorama.png");
     this.panorama = new MyPanorama(this, this.panoramaTexture);
@@ -162,10 +179,76 @@ export class MyScene extends CGFscene {
     }
     if (keysPressed)
       console.log(text);
+
+    this.heliControls.forward = this.gui.isKeyPressed("KeyW");
+    this.heliControls.backward = this.gui.isKeyPressed("KeyS");
+    this.heliControls.left = this.gui.isKeyPressed("KeyA");
+    this.heliControls.right = this.gui.isKeyPressed("KeyD");
+    this.heliControls.ascend = this.gui.isKeyPressed("KeyP");
+    this.heliControls.descend = this.gui.isKeyPressed("KeyL");
+    
+    if (this.gui.isKeyPressed("KeyR")) {
+        this.heli.reset();
+    }
+
+    if (this.gui.isKeyPressed("KeyO")) {
+        const firePos = this.firePosition;
+        const heliPos = this.heli.position;
+        const distance = Math.sqrt(
+            Math.pow(heliPos[0] - firePos[0], 2) + 
+            Math.pow(heliPos[2] - firePos[2], 2)
+        );
+        
+        if (distance < 15 && this.heli.dropWater()) {
+            console.log("Water dropped on fire!");
+        }
+    }
+    
+    if (this.gui.isKeyPressed("KeyL")) {
+        const lakePos = this.lake.getPosition();
+        const heliPos = this.heli.position;
+        const distance = Math.sqrt(
+            Math.pow(heliPos[0] - lakePos[0], 2) + 
+            Math.pow(heliPos[2] - lakePos[2], 2)
+        );
+        
+        if (distance < 25 && !this.heli.isFlying) {
+            this.heli.startFilling();
+        } else {
+            this.heli.descend();
+        }
+    } else {
+        this.heli.stopFilling();
+    }
   }
 
   update(t) {
-    this.checkKeys();
+      if (this.lastTime === undefined) this.lastTime = t;
+      const delta_t = (t - this.lastTime) / 1000; 
+      this.lastTime = t;
+      
+      if (this.heliControls.forward) this.heli.accelerate(0.1);
+      if (this.heliControls.backward) this.heli.accelerate(-0.1);
+      if (this.heliControls.left) this.heli.turn(0.05);
+      if (this.heliControls.right) this.heli.turn(-0.05);
+      if (this.heliControls.ascend) this.heli.ascend();
+      if (this.heliControls.descend) this.heli.descend();
+      
+      this.heli.update(delta_t);
+      this.checkKeys();
+
+      if (this.heli.waterDropPosition) {
+            const firePos = this.firePosition;
+            const waterPos = this.heli.waterDropPosition;
+            const distance = Math.sqrt(
+                Math.pow(waterPos[0] - firePos[0], 2) + 
+                Math.pow(waterPos[2] - firePos[2], 2)
+            );
+            
+            if (distance < 10 && this.heli.waterDropTime > 1.5) {
+                this.fire.extinguish();
+            }
+        }
   }
 
   setDefaultAppearance() {
@@ -241,5 +324,23 @@ export class MyScene extends CGFscene {
       this.trees[4].display();
       this.popMatrix();
     }
+
+    if (this.displayHeli) {
+    this.pushMatrix();
+    this.translate(0, 65, -95); 
+    this.scale(5, 5, 5);
+    this.heli.display();
+    this.popMatrix();
+    }
+
+    this.pushMatrix();
+    this.translate(...this.lake.getPosition());
+    this.lake.display();
+    this.popMatrix();
+    
+    this.pushMatrix();
+    this.translate(...this.firePosition);
+    this.fire.display();
+    this.popMatrix();
   }
 }

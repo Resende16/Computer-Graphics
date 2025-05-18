@@ -35,9 +35,21 @@ A classe `MyBuilding` representa o edifício de bombeiros completo, composto por
 
 ### 3. Árvores e Floresta
 
-#### 2.1 Classe MyTree
+#### 3.1 Classe MyTree
 
 A classe `MyTree` representa uma árvore com altura variável, podendo ser usada para criar florestas. A árvore é composta por um tronco e uma copa. O tronco é um cilindro com um retângulo superior para representar a base. 
 
 ![MyTree](screenshots/cg-t08g07-proj-4a.png)
 <p align="center">Figure 4: Floresta</p>
+
+### 3. Helicóptero
+
+#### 3.1 Classe MyHeli
+
+A classe `MyHeli` representa um helicóptero feito com algumas figuras geométricas anteriores. O Helicóptero está inicializado no topo do edificio dos bombeiros, no heliponto, podendo ser controlado com as setas do teclado e podendo viajar por todo o plano. 
+
+![MyHeli](screenshots/cg-t08g07-proj-5a.png)
+<p align="center">Figure 5: Helicóptero</p>
+
+![MyHeli](screenshots/cg-t08g07-proj-5b.png)
+<p align="center">Figure 5: Helicóptero Controlável</p>
