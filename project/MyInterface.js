@@ -22,6 +22,7 @@ export class MyInterface extends CGFinterface {
         displaysFolder.add(this.scene, 'displayPlane').name('Show Plane');
         displaysFolder.add(this.scene, 'displayAxis').name('Show Axis');
         displaysFolder.add(this.scene, 'displayTrees').name('Show Trees'); 
+        displaysFolder.add(this.scene, 'displayLake').name('Show Lake');
         displaysFolder.add(this.scene, 'displayEarthSphere').name('Earth Sphere');
         displaysFolder.add(this.scene, 'displayHeli').name('Show Helicopter');
         displaysFolder.open();
@@ -34,7 +35,7 @@ export class MyInterface extends CGFinterface {
         fireFolder.add(this.scene.fire, 'isActive').name('Fire Active');
         fireFolder.open();
 
-        const treeFolder = this.gui.addFolder('Tree Example Controls');
+        const treeFolder = this.gui.addFolder('Tree Change Controls');
         treeFolder.add(this.scene.trees[0], 'treeHeight', 10, 30).name('Tree Height').onChange(() => {
             this.scene.trees[0].canopyHeight = this.scene.trees[0].treeHeight * 0.8;
             this.scene.trees[0].numPyramids = this.scene.trees[0].calculatePyramidCount();

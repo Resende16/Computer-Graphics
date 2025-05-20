@@ -11,7 +11,7 @@ export class MyTree extends CGFobject {
         this.trunkHeight = trunkHeight;
         this.treeHeight = treeHeight;
         this.canopyHeight = this.treeHeight * 0.8; 
-        this.numPyramids = this.calculatePyramidCount(); 
+        this.numPyramids = 3; 
         
         
         this.leavesColor = leavesColor;
@@ -22,17 +22,12 @@ export class MyTree extends CGFobject {
         
         
         this.trunk = new MyCylinder(this.scene, 60, 15); 
-        this.cone = new MyCone(this.scene, 240, 36); 
+        this.cone = new MyCone(this.scene, 120, 36); 
         
         
         this.initMaterials();
     }
     
-    
-    calculatePyramidCount() {
-        
-        return Math.max(1, Math.floor(this.treeHeight / 2)); 
-    }
     
     
     initMaterials() {

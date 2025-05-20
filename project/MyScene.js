@@ -37,6 +37,7 @@ export class MyScene extends CGFscene {
     this.displayAxis = false;
     this.displayEarthSphere = false;
     this.displayTrees = true; 
+    this.displayLake = true; 
     this.fireStation = new MyBuilding(this, 3, 2);
     this.displayHeli = true;
 
@@ -97,7 +98,7 @@ export class MyScene extends CGFscene {
     
     this.trees.push(new MyTree(
       this,
-      1.0,
+      2.0,
       8,
       36,
       [0.0, 255, 0.0],      
@@ -333,14 +334,18 @@ export class MyScene extends CGFscene {
     this.popMatrix();
     }
 
+    if (this.displayLake) {
     this.pushMatrix();
     this.translate(...this.lake.getPosition());
     this.lake.display();
     this.popMatrix();
-    
+    }
+
+    this.firePosition = [0, 0, 0];
     this.pushMatrix();
     this.translate(...this.firePosition);
     this.fire.display();
     this.popMatrix();
+
   }
 }

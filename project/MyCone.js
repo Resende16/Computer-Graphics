@@ -63,8 +63,8 @@ export class MyCone extends CGFobject {
         for (let slice = 0; slice < this.slices; slice++) {
             this.indices.push(
                 apexIndex,
-                1 + slice + 1,
-                1 + slice
+                1 + slice,
+                1 + slice + 1
             );
         }
 
@@ -80,8 +80,8 @@ export class MyCone extends CGFobject {
                 const nextStackNext = nextStack + 1;
 
                 
-                this.indices.push(current, nextStack, next);
-                this.indices.push(next, nextStack, nextStackNext);
+                this.indices.push(current, next, nextStack);
+                this.indices.push(next, nextStackNext, nextStack);
             }
         }
 

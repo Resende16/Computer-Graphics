@@ -28,6 +28,6 @@ export class MyLake extends CGFobject {
     }
 
     getPosition() {
-        return [-100, 0, 100]; 
+        return [-120, 0, 120]; 
     }
 }

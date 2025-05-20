@@ -14,11 +14,11 @@ Nesta secção, implementámos a classe `MySphere` para gerar uma esfera unitár
 
 Para adicionar o panorama, primeiro parametrizámos a classe `MySphere` adicionando um parâmetro opcional `invert` ao construtor. Quando `true`, este parâmetro inverte a ordem dos vértices nos índices e nega os vetores normais, tornando a esfera visível pelo interior. De seguida, criámos a classe `MyPanorama`, que no seu construtor recebe uma textura e instancia uma `MySphere` invertida. Um material `CGFappearance` com componente emissiva e a textura recebida é aplicado a esta esfera. No método `display` de `MyPanorama`, a esfera é transladada para a posição atual da câmara (`this.scene.camera.position`) antes de ser desenhada com um raio de 200 unidades, criando a ilusão de um fundo infinito. Finalmente, instanciámos `MyPanorama` em `MyScene`, carregando uma textura equirretangular, e chamámos o seu método `display` no início da função `display` da cena.
 
-![Panorama1](screenshots/cg-t08g07-proj-2a.png)
-<p align="center">Figure 1: Panorama1</p>
+![Panorama1](screenshots/cg-t08g07-proj-1a.png)
+<p align="center">Figure 1a: Panorama1</p>
 
-![Panorama2](screenshots/cg-t08g07-proj-2b.png)
-<p align="center">Figure 2: Panorama2</p>
+![Panorama2](screenshots/cg-t08g07-proj-1b.png)
+<p align="center">Figure 1b: Panorama2</p>
 
 ### 2. Edifício de Bombeiros
 
@@ -30,8 +30,8 @@ Nesta secção, foi criada a classe `MyWindow`, responsável pela representaçã
 
 A classe `MyBuilding` representa o edifício de bombeiros completo, composto por três módulos verticais adjacentes: dois laterais e um central mais alto. O módulo central também contém um heliporto no teto. 
 
-![MyBuilding](screenshots/cg-t08g07-proj-3a.PNG)
-<p align="center">Figure 3: Edificio dos Bombeiros</p>
+![MyBuilding](screenshots/cg-t08g07-proj-2.PNG)
+<p align="center">Figure 2: Edificio dos Bombeiros</p>
 
 ### 3. Árvores e Floresta
 
@@ -39,8 +39,8 @@ A classe `MyBuilding` representa o edifício de bombeiros completo, composto por
 
 A classe `MyTree` representa uma árvore com altura variável, podendo ser usada para criar florestas. A árvore é composta por um tronco e uma copa. O tronco é um cilindro com um retângulo superior para representar a base. 
 
-![MyTree](screenshots/cg-t08g07-proj-4a.PNG)
-<p align="center">Figure 4: Floresta</p>
+![MyTree](screenshots/cg-t08g07-proj-3.PNG)
+<p align="center">Figure 3: Floresta</p>
 
 ### 3. Helicóptero
 
@@ -48,8 +48,8 @@ A classe `MyTree` representa uma árvore com altura variável, podendo ser usada
 
 A classe `MyHeli` representa um helicóptero feito com algumas figuras geométricas anteriores. O Helicóptero está inicializado no topo do edificio dos bombeiros, no heliponto, podendo ser controlado com as setas do teclado e podendo viajar por todo o plano. 
 
-![MyHeli](screenshots/cg-t08g07-proj-5a.PNG)
-<p align="center">Figure 5: Helicóptero</p>
+![MyHeli](screenshots/cg-t08g07-proj-4.PNG)
+<p align="center">Figure 4: Helicóptero</p>
 
-![MyHeli](screenshots/cg-t08g07-proj-5b.PNG)
+![MyHeli](screenshots/cg-t08g07-proj-5.PNG)
 <p align="center">Figure 5: Helicóptero Controlável</p>
