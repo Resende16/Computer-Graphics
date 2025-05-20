@@ -19,7 +19,8 @@ export class MyLake extends CGFobject {
 
     display() {
         this.scene.pushMatrix();
-        this.scene.scale(50, 1, 30);
+        this.scene.scale(80, 1, 50);
+        this.scene.translate(0, 1, 0);
         this.scene.rotate(-Math.PI/2, 1, 0, 0);
         this.waterMaterial.apply();
         this.plane.display();
@@ -27,6 +28,6 @@ export class MyLake extends CGFobject {
     }
 
     getPosition() {
-        return [0, 0, -80]; 
+        return [-100, 0, 100]; 
     }
 }

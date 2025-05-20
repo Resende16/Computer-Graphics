@@ -4,10 +4,8 @@ import { MyCone } from './MyCone.js';
 
 
 export class MyTree extends CGFobject {
-    constructor(scene, trunkRadius = 0.5, trunkHeight = 2, treeHeight = 10, 
-                leavesColor = [0.0, 0.7, 0.0], rotationAngle = 0, rotationAxis = 'X') {
+    constructor(scene, trunkRadius = 0.5, trunkHeight = 2, treeHeight = 10, leavesColor = [0.0, 0.7, 0.0], rotationAngle = 0, rotationAxis = 'X') {
         super(scene);
-        
         
         this.trunkRadius = trunkRadius;
         this.trunkHeight = trunkHeight;
@@ -23,8 +21,8 @@ export class MyTree extends CGFobject {
         this.rotationAxis = rotationAxis;
         
         
-        this.trunk = new MyCylinder(this.scene, 20, 5); 
-        this.cone = new MyCone(this.scene, 20, 3); 
+        this.trunk = new MyCylinder(this.scene, 60, 15); 
+        this.cone = new MyCone(this.scene, 240, 36); 
         
         
         this.initMaterials();
