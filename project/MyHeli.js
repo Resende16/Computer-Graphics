@@ -22,7 +22,7 @@ export class MyHeli extends CGFobject {
         this.velocity = [0, 0, 0];
         this.speedFactor = 1.0;
         this.rotorSpeed = 0;
-        this.isFlying = false;
+        this.isFlying = true;
         this.bucketAngle = 0;
         this.bucketDirection = 1;
         this.hasWater = false;
@@ -142,16 +142,19 @@ export class MyHeli extends CGFobject {
     }
 
     startFilling() {
-        if (!this.isFlying && !this.hasWater) {
+        console.log("[HELI] startFilling() chamado | isFilling:", this.isFilling, "| hasWater:", this.hasWater);
+        if (!this.hasWater && !this.isFilling) {
             this.isFilling = true;
+            if (!this.velocity) this.velocity = [0, 0, 0];
+            this.velocity[1] = -0.5;
         }
     }
 
     stopFilling() {
-        this.isFilling = false;
-        if (this.position[1] <= 0.6) {
+        if (this.isFilling && this.position[1] <= 0.6) {
             this.hasWater = true;
         }
+        this.isFilling = false;
     }
 
     dropWater() {
@@ -166,6 +169,8 @@ export class MyHeli extends CGFobject {
     
     display() {
         this.scene.pushMatrix();
+
+        console.log("Pos:", this.position[1], "| hasWater:", this.hasWater, "| isFilling:", this.isFilling);
         
         this.scene.translate(this.position[0], this.position[1], this.position[2]);
         this.scene.rotate(this.angle, 0, 1, 0);

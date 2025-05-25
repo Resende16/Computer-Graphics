@@ -81,6 +81,9 @@ export class MyScene extends CGFscene {
     this.earthAppearance.setTextureWrap('REPEAT', 'REPEAT');
 
     this.initTrees();
+
+    this.heli.hasWater = false;
+    this.heli.isFilling = false;
   }
 
   
@@ -186,9 +189,42 @@ export class MyScene extends CGFscene {
     this.heliControls.backward = this.gui.isKeyPressed("KeyS");
     this.heliControls.left = this.gui.isKeyPressed("KeyA");
     this.heliControls.right = this.gui.isKeyPressed("KeyD");
-    this.heliControls.ascend = this.gui.isKeyPressed("KeyP");
-    this.heliControls.descend = this.gui.isKeyPressed("KeyL");
+
+
+    if (this.gui.isKeyPressed("KeyP")) {
+        if (this.heli.isFilling) {
+            this.heli.stopFilling();     // termina o modo de recolha
+            this.heli.ascend();          // sobe de volta
+        }
+    }
+
+
+    if (this.gui.isKeyPressed("KeyL")) {
+        const lakePos = this.lake.getPosition();
+        const heliPos = this.heli.position;
+        const dx = heliPos[0] - lakePos[0];
+        const dz = heliPos[2] - lakePos[2];
+        const distance = Math.sqrt(dx * dx + dz * dz);
+
+        const speedXZ = Math.sqrt(
+            Math.pow(this.heli.velocity[0], 2) +
+            Math.pow(this.heli.velocity[2], 2)
+        );
+
+        const isOverLake = distance < 60;      // margem ligeiramente maior
+        const isLowSpeed = speedXZ < 0.5;       // tolerância maior para "parado"
+
+        if (isOverLake && isLowSpeed && !this.heli.hasWater) {
+            if (!this.heli.isFilling) console.log("Iniciando recolha de água...");
+            this.heli.startFilling();
+        }
+    }
+
+    if (!this.gui.isKeyPressed("KeyL")) {
+        this.heli.stopFilling();
+    }
     
+
     if (this.gui.isKeyPressed("KeyR")) {
         this.heli.reset();
     }
@@ -197,31 +233,18 @@ export class MyScene extends CGFscene {
         const firePos = this.firePosition;
         const heliPos = this.heli.position;
         const distance = Math.sqrt(
-            Math.pow(heliPos[0] - firePos[0], 2) + 
+            Math.pow(heliPos[0] - firePos[0], 2) +
             Math.pow(heliPos[2] - firePos[2], 2)
         );
-        
-        if (distance < 15 && this.heli.dropWater()) {
-            console.log("Water dropped on fire!");
+
+        const isOverFire = distance < 20;
+
+        if (isOverFire && this.heli.dropWater()) {
+            this.fire.extinguish();
+            console.log("Fogo apagado!");
         }
     }
     
-    if (this.gui.isKeyPressed("KeyL")) {
-        const lakePos = this.lake.getPosition();
-        const heliPos = this.heli.position;
-        const distance = Math.sqrt(
-            Math.pow(heliPos[0] - lakePos[0], 2) + 
-            Math.pow(heliPos[2] - lakePos[2], 2)
-        );
-        
-        if (distance < 25 && !this.heli.isFlying) {
-            this.heli.startFilling();
-        } else {
-            this.heli.descend();
-        }
-    } else {
-        this.heli.stopFilling();
-    }
   }
 
   update(t) {
@@ -240,17 +263,21 @@ export class MyScene extends CGFscene {
       this.checkKeys();
 
       if (this.heli.waterDropPosition) {
-            const firePos = this.firePosition;
-            const waterPos = this.heli.waterDropPosition;
-            const distance = Math.sqrt(
-                Math.pow(waterPos[0] - firePos[0], 2) + 
-                Math.pow(waterPos[2] - firePos[2], 2)
-            );
-            
-            if (distance < 10 && this.heli.waterDropTime > 1.5) {
-                this.fire.extinguish();
-            }
-        }
+          const waterPos = this.heli.waterDropPosition;
+
+          // verificar se alguma chama está próxima da posição de queda
+          for (const flame of this.fire.flames) {
+              const dx = waterPos[0] - (this.firePosition[0] + flame.position[0]);
+              const dz = waterPos[2] - (this.firePosition[2] + flame.position[2]);
+              const distance = Math.sqrt(dx * dx + dz * dz);
+
+              if (distance < 4 && this.heli.waterDropTime > 1.5) {
+                  this.fire.extinguish();
+                  break;
+              }
+          }
+      }
+
   }
 
   setDefaultAppearance() {
