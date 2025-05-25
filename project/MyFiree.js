@@ -6,7 +6,7 @@ export class MyFire extends CGFobject {
         super(scene);
         this.scene = scene;
         this.flames = [];
-        this.cone = new MyCone(scene, 12, 1);
+        this.cone = new MyCone(scene, 12, 4);
         this.isActive = true;
 
         this.initFlames();
@@ -14,14 +14,19 @@ export class MyFire extends CGFobject {
     }
 
     initFlames() {
-        for (let i = 0; i < 10; i++) {
+        this.flames = [];
+
+        const numFlames = 400;        // número total de cones
+        const areaSize = 32;           // largura total do incêndio (8m x 8m)
+
+        for (let i = 0; i < numFlames; i++) {
+            const x = (Math.random() - 0.5) * areaSize;
+            const z = (Math.random() - 0.5) * areaSize;
+            const size = 1.5 + Math.random() * 4; // altura entre 1.5 e 3.5
+
             this.flames.push({
-                position: [
-                    Math.random() * 10 - 5,
-                    0,
-                    Math.random() * 10 - 5
-                ],
-                size: 1 + Math.random()
+                position: [x, 0, z],
+                size: size
             });
         }
     }
@@ -36,22 +41,28 @@ export class MyFire extends CGFobject {
 
     display() {
         if (!this.isActive) return;
-        console.log("Rendering fire");
 
         this.scene.pushMatrix();
         this.fireMaterial.apply();
 
         for (const flame of this.flames) {
             this.scene.pushMatrix();
-            this.scene.translate(...flame.position);
-            this.scene.scale(flame.size * 0.2, flame.size, flame.size * 0.2);
-            this.scene.rotate(-Math.PI / 2, 1, 0, 0);
+
+            const x = flame.position[0];
+            const z = flame.position[2];
+            const height = flame.size * 2;
+
+            this.scene.translate(x, 0, z); // centro do cone na vertical
+            this.scene.scale(1, height, 1);         // fogo alto e visível
             this.cone.display();
+
             this.scene.popMatrix();
         }
 
         this.scene.popMatrix();
     }
+
+
 
     extinguish() {
         this.isActive = false;

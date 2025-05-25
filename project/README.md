@@ -42,9 +42,9 @@ A classe `MyTree` representa uma árvore com altura variável, podendo ser usada
 ![MyTree](screenshots/cg-t08g07-proj-3.PNG)
 <p align="center">Figure 3: Floresta</p>
 
-### 3. Helicóptero
+### 4. Helicóptero
 
-#### 3.1 Classe MyHeli
+#### 4.1 Classe MyHeli
 
 A classe `MyHeli` representa um helicóptero feito com algumas figuras geométricas anteriores. O Helicóptero está inicializado no topo do edificio dos bombeiros, no heliponto, podendo ser controlado com as setas do teclado e podendo viajar por todo o plano. 
 
@@ -53,3 +53,13 @@ A classe `MyHeli` representa um helicóptero feito com algumas figuras geométri
 
 ![MyHeli](screenshots/cg-t08g07-proj-5.PNG)
 <p align="center">Figure 5: Helicóptero Controlável</p>
+
+### 5. Água e Incêndio
+
+#### 4.1 Classe MyLake e MyFire
+
+A classe `MyLake` representa um lago feito com um retângulo plano e com uma textura de água. A classe `MyFire` representa um incêndio feito a partir de cones vermelhos a partir da classe `MyCone`. O incêndio está inicializado junto às árvores da floresta.
+
+![MyLake](screenshots/cg-t08g07-proj-6.PNG)
+<p align="center">Figure 6: Água e Incêndio</p>
+

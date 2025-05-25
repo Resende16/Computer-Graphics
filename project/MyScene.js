@@ -7,6 +7,7 @@ import { MyTree } from "./MyTree.js";
 import { MyHeli } from "./MyHeli.js";
 import { MyLake } from "./MyLake.js";
 import { MyFire } from "./MyFiree.js";
+import { MyCone } from "./MyCone.js";
 
 /**
  * MyScene
@@ -341,11 +342,12 @@ export class MyScene extends CGFscene {
     this.popMatrix();
     }
 
-    this.firePosition = [0, 0, 0];
+    this.firePosition = [40, 0, 70]; // ou outro ponto visível
     this.pushMatrix();
     this.translate(...this.firePosition);
     this.fire.display();
     this.popMatrix();
+
 
   }
 }

@@ -1,9 +1,7 @@
-
 import { CGFobject } from '../lib/CGF.js';
 
-
 export class MyCone extends CGFobject {
-    constructor(scene, slices, stacks = 1) {
+    constructor(scene, slices = 20, stacks = 1) {
         super(scene);
         this.slices = slices;
         this.stacks = stacks;
@@ -16,87 +14,46 @@ export class MyCone extends CGFobject {
         this.normals = [];
         this.texCoords = [];
 
-        const alphaAng = (2 * Math.PI) / this.slices;
-        const stackHeight = 1.0 / this.stacks;
+        const angleInc = 2 * Math.PI / this.slices;
 
-        
+        // Apex
         this.vertices.push(0, 1, 0);
         this.normals.push(0, 1, 0);
         this.texCoords.push(0.5, 0);
-
-        
         const apexIndex = 0;
 
-        
-        for (let stack = 0; stack <= this.stacks; stack++) {
-            const y = 1 - stack * stackHeight;
-            const radius = stack / this.stacks; 
+        // Base ring
+        for (let i = 0; i <= this.slices; i++) {
+            const angle = i * angleInc;
+            const x = Math.cos(angle);
+            const z = Math.sin(angle);
 
-            for (let slice = 0; slice <= this.slices; slice++) {
-                const angle = slice * alphaAng;
-                const x = radius * Math.cos(angle);
-                const z = radius * Math.sin(angle);
+            this.vertices.push(x, 0, z);
 
-                
-                this.vertices.push(x, y, z);
+            // Normal (lateral direction)
+            const normal = [x, Math.sqrt(x*x + z*z), z];
+            const length = Math.hypot(...normal);
+            this.normals.push(normal[0]/length, normal[1]/length, normal[2]/length);
 
-                
-                if (stack === 0) {
-                    this.normals.push(0, 1, 0);
-                } else {
-                    const nx = Math.cos(angle) * Math.cos(Math.atan(1));
-                    const ny = Math.sin(Math.atan(1));
-                    const nz = Math.sin(angle) * Math.cos(Math.atan(1));
-                    const length = Math.sqrt(nx * nx + ny * ny + nz * nz);
-                    this.normals.push(nx / length, ny / length, nz / length);
-                }
-
-                
-                this.texCoords.push(slice / this.slices, stack / this.stacks);
-            }
+            this.texCoords.push(i / this.slices, 1);
         }
 
-        
-        const verticesPerRing = this.slices + 1;
-        
-        
-        for (let slice = 0; slice < this.slices; slice++) {
-            this.indices.push(
-                apexIndex,
-                1 + slice,
-                1 + slice + 1
-            );
+        // Lateral faces
+        for (let i = 1; i <= this.slices; i++) {
+            this.indices.push(apexIndex, i, i + 1);
         }
 
-        
-        for (let stack = 1; stack < this.stacks; stack++) {
-            const ringStart = 1 + (stack - 1) * verticesPerRing;
-            const nextRingStart = ringStart + verticesPerRing;
-
-            for (let slice = 0; slice < this.slices; slice++) {
-                const current = ringStart + slice;
-                const next = current + 1;
-                const nextStack = nextRingStart + slice;
-                const nextStackNext = nextStack + 1;
-
-                
-                this.indices.push(current, next, nextStack);
-                this.indices.push(next, nextStackNext, nextStack);
-            }
-        }
-
-        
-        const bottomCenterIndex = this.vertices.length / 3;
-        this.vertices.push(0, 0, 0); 
+        // Base center
+        const baseCenterIndex = this.vertices.length / 3;
+        this.vertices.push(0, 0, 0);
         this.normals.push(0, -1, 0);
-        this.texCoords.push(0.5, 1);
+        this.texCoords.push(0.5, 0.5);
 
-        
-        const bottomRingStart = 1 + (this.stacks - 1) * verticesPerRing;
-        for (let slice = 0; slice < this.slices; slice++) {
-            const bottomIndex = bottomRingStart + slice;
-            const nextBottomIndex = bottomIndex + 1;
-            this.indices.push(bottomCenterIndex, bottomIndex, nextBottomIndex);
+        // Base face
+        for (let i = 1; i <= this.slices; i++) {
+            const current = i;
+            const next = i + 1 > this.slices ? 1 : i + 1;
+            this.indices.push(baseCenterIndex, next, current);
         }
 
         this.primitiveType = this.scene.gl.TRIANGLES;
