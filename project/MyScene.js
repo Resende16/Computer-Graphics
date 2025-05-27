@@ -95,7 +95,7 @@ export class MyScene extends CGFscene {
       2,                  
       8,                    
       60,                   
-      [0.0, 255, 0.0],      
+      [0.0, 80, 0.0],      
       0,                    
       'X'                   
     ));
@@ -105,7 +105,7 @@ export class MyScene extends CGFscene {
       2.0,
       8,
       36,
-      [0.0, 255, 0.0],      
+      [0.0, 80, 0.0],      
       0,                    
       'X'
     ));
@@ -115,7 +115,7 @@ export class MyScene extends CGFscene {
       3.2,
       10,
       40,
-      [0.0, 255, 0.2],      
+      [0.0, 80, 0.0],      
       0,                   
       'Z'
     ));
@@ -125,7 +125,7 @@ export class MyScene extends CGFscene {
       2.4,
       8,
       32,
-      [0.2, 255, 0.0],      
+      [0.0, 80, 0.0],      
       0,                    
       'X'
     ));
@@ -135,7 +135,7 @@ export class MyScene extends CGFscene {
       2.0,
       5,
       20,
-      [0.0, 255, 0.0],      
+      [0.0, 80, 0.0],      
       0,                    
       'X'
     ));

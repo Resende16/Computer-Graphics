@@ -4,7 +4,7 @@ import { MyCone } from './MyCone.js';
 
 
 export class MyTree extends CGFobject {
-    constructor(scene, trunkRadius = 0.5, trunkHeight = 2, treeHeight = 10, leavesColor = [0.0, 0.7, 0.0], rotationAngle = 0, rotationAxis = 'X') {
+    constructor(scene, trunkRadius = 0.5, trunkHeight = 2, treeHeight = 10, leavesColor = [0.0, 80, 0.0], rotationAngle = 0, rotationAxis = 'X') {
         super(scene);
         
         this.trunkRadius = trunkRadius;
@@ -40,8 +40,13 @@ export class MyTree extends CGFobject {
         
         // Leaves material 
         this.leavesMaterial = new CGFappearance(this.scene);
-        this.leavesMaterial.setAmbient(this.leavesColor[0]*0.5, this.leavesColor[1]*0.5, this.leavesColor[2]*0.5, 1.0);
-        this.leavesMaterial.setDiffuse(this.leavesColor[0], this.leavesColor[1], this.leavesColor[2], 1.0);
+        const r = this.leavesColor[0] / 255;
+        const g = this.leavesColor[1] / 255;
+        const b = this.leavesColor[2] / 255;
+
+        this.leavesMaterial.setAmbient(r * 0.5, g * 0.5, b * 0.5, 1.0);
+        this.leavesMaterial.setDiffuse(r, g, b, 1.0);
+
         this.leavesMaterial.setSpecular(0.2, 0.2, 0.2, 1.0);
         this.leavesMaterial.setShininess(10.0);
     }

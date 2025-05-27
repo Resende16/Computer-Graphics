@@ -40,7 +40,7 @@ export class MyCone extends CGFobject {
 
         // Lateral faces
         for (let i = 1; i <= this.slices; i++) {
-            this.indices.push(apexIndex, i, i + 1);
+            this.indices.push(apexIndex, i + 1, i);
         }
 
         // Base center
